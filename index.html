@@ -1009,6 +1009,7 @@
         </div>
 
         <div id="ptt-panel-maquina" style="display:flex;flex:1;flex-direction:column;overflow-y:auto;padding:14px;">
+          <div id="pt-filtro-modelo" class="ped-tabs" style="flex-shrink:0;margin:0 0 14px;padding:0;flex-wrap:wrap;"></div>
           <div id="pt-maquinas-grid" style="display:flex;flex-direction:column;gap:20px;"></div>
         </div>
 
@@ -6053,6 +6054,14 @@ function _ptMaqTh(campo, label, center){
   const arrow = ativo ? (_ptMaqSort.dir==='asc'?' ▲':' ▼') : '';
   return `<th style="cursor:pointer;user-select:none;${center?'text-align:center;':''}${ativo?'color:var(--green);':''}" onclick="sortPtMaquinaBy('${campo}')">${label}${arrow}</th>`;
 }
+// Filtro por modelo de máquina (LH-100, LUS-120, LUS-175...) na aba "Por máquina"
+let _ptFiltroModelo = 'todos';
+try{ _ptFiltroModelo = localStorage.getItem('so_pt_filtro_modelo') || 'todos'; }catch(e){}
+function setPtFiltroModelo(m){
+  _ptFiltroModelo = m;
+  try{ localStorage.setItem('so_pt_filtro_modelo', m); }catch(e){}
+  renderPrevisaoTinta();
+}
 function _renderPtPorMaquina(rows){
   const grid = document.getElementById('pt-maquinas-grid'); if(!grid) return;
   const porMaquina = {};
@@ -6061,7 +6070,14 @@ function _renderPtPorMaquina(rows){
     porMaquina[r.maqId].itens.push(r);
   });
   const maquinas = Object.values(porMaquina).sort((a,b)=>a.nome.localeCompare(b.nome));
-  const modelos = [...new Set(maquinas.map(m=>m.modelo))];
+  const todosModelos = [...new Set(maquinas.map(m=>m.modelo))].sort((a,b)=>String(a).localeCompare(String(b)));
+  if(_ptFiltroModelo!=='todos' && !todosModelos.includes(_ptFiltroModelo)) _ptFiltroModelo = 'todos';
+  const barra = document.getElementById('pt-filtro-modelo');
+  if(barra){
+    const btn = (valor, label, qtd)=>`<button class="ped-tab${_ptFiltroModelo===valor?' active':''}" onclick="setPtFiltroModelo('${valor}')">${label} <span style="opacity:.65;font-weight:500;">(${qtd})</span></button>`;
+    barra.innerHTML = btn('todos','Todos',maquinas.length) + todosModelos.map(md=>btn(md, md, maquinas.filter(m=>m.modelo===md).length)).join('');
+  }
+  const modelos = _ptFiltroModelo==='todos' ? todosModelos : [_ptFiltroModelo];
   const dirMul = _ptMaqSort.dir==='asc'?1:-1;
   grid.innerHTML = modelos.map(modelo=>{
     const doModelo = maquinas.filter(m=>m.modelo===modelo);

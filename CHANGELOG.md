@@ -1,5 +1,11 @@
 # 📝 Changelog — StockOps
 
+## [2.83.0] — 2026-11-27
+
+### 🔎 Filtro por modelo na Previsão de Troca de Tinta
+
+Na aba **Por máquina** há uma barra com **Todos, LH-100, LUS-120 e LUS-175** (com a quantidade de máquinas de cada). Ao clicar num modelo, só aparecem as máquinas dele. O filtro escolhido fica lembrado neste aparelho.
+
 ## [2.82.0] — 2026-11-16
 
 ### 🗑 Remoção — card "Pedidos em Trânsito" da tela inicial
