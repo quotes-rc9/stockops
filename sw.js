@@ -9,7 +9,7 @@
 //
 // ═══════════════════════════════════════════════════════════════
 
-const APP_VERSION = 'stockops-v2.83.0';
+const APP_VERSION = 'stockops-v2.83.1';
 const APP_SHELL = [
   './',
   './index.html',

@@ -1,5 +1,11 @@
 # 📝 Changelog — StockOps
 
+## [2.83.1] — 2026-11-27
+
+### 🐛 Correção — espaço em branco entre o cabeçalho e o conteúdo
+
+Quando o aviso vermelho de produtos críticos estava visível, abria-se um bloco vazio enorme entre o cabeçalho e o resto da tela (voltava a cada atualização). Era um elemento invisível do menu mobile ocupando uma linha da grade do layout. Agora cada parte do layout tem a sua linha fixa e o elemento fica oculto no desktop.
+
 ## [2.83.0] — 2026-11-27
 
 ### 🔎 Filtro por modelo na Previsão de Troca de Tinta

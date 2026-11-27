@@ -4,6 +4,12 @@
 
 /* ── App layout (grid) ─────────────────────────────────────── */
 .app{display:grid;grid-template-rows:auto 36px 1fr;height:100vh;}
+/* Cada filho do grid fica na sua linha fixa: sem isso, o backdrop do menu mobile (invisível) virava uma célula vazia e,
+   com o aviso vermelho de críticos visível, abria um espaço em branco gigante entre o cabeçalho e o conteúdo. */
+.app > .alert-banner{grid-row:1;}
+.app > .nav{grid-row:2;}
+.app > .body{grid-row:3;min-height:0;}
+.sidebar-backdrop{display:none;}
 .body{display:grid;grid-template-columns:220px 1fr;overflow:hidden;}
 .main{overflow:hidden;display:flex;flex-direction:column;}
 .page{display:none;flex-direction:column;height:100%;overflow:hidden;}
