@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quotes VX CASE — Entrar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#080a0e', gold:'#d4b079', champ:'#e8cda0', onGold:'#0b0c10' },
+    fontFamily: { display:['"Space Grotesk"','system-ui','sans-serif'], sans:['Inter','system-ui','sans-serif'] }
+  } } };
+</script>
+<style>
+  html,body{background:#080a0e;}
+
+  /* ── Fundo: zoom lento (Ken Burns) ───────────────── */
+  .kenburns{animation:kenburns 22s ease-in-out infinite alternate;will-change:transform;}
+  @keyframes kenburns{
+    from{transform:scale(1.02) translate3d(0,0,0);}
+    to  {transform:scale(1.11) translate3d(-1.4%,-1%,0);}
+  }
+  .vinheta{background:
+    radial-gradient(ellipse 90% 75% at 50% 48%, rgba(8,10,14,.12) 0%, rgba(8,10,14,.55) 62%, rgba(8,10,14,.9) 100%),
+    linear-gradient(180deg, rgba(8,10,14,.3), rgba(8,10,14,.04) 40%, rgba(8,10,14,.55));}
+
+  @media (min-width:1024px){ .vinheta{background:
+    linear-gradient(90deg, rgba(8,10,14,.82) 0%, rgba(8,10,14,.45) 38%, rgba(8,10,14,0) 58%),
+    radial-gradient(ellipse 90% 75% at 50% 48%, rgba(8,10,14,.12) 0%, rgba(8,10,14,.5) 62%, rgba(8,10,14,.9) 100%);} }
+
+  /* ── Card de vidro ───────────────────────────────── */
+  .glass{
+    background:rgba(12,15,22,.62);
+    -webkit-backdrop-filter:blur(20px) saturate(145%);
+    backdrop-filter:blur(20px) saturate(145%);
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:24px;
+    box-shadow:0 40px 90px -20px rgba(0,0,0,.75), 0 12px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    transition:transform .35s cubic-bezier(.22,1,.36,1);
+  }
+
+  /* ── Campos ──────────────────────────────────────── */
+  .campo{
+    width:100%;height:44px;border-radius:12px;color:#f4f4f5;font-size:14px;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);outline:none;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .campo:focus{border-color:#d4b079;box-shadow:0 0 0 3px rgba(212,176,121,.22);background:rgba(255,255,255,.08);}
+  .campo:focus ~ .icone{color:#d4b079;}
+  .campo[aria-invalid="true"]{border-color:#f87171;}
+  input:-webkit-autofill{-webkit-text-fill-color:#f4f4f5;transition:background-color 9999s;}
+
+  /* ── Botão com brilho metálico ───────────────────── */
+  .ouro{background:linear-gradient(135deg,#e8cda0 0%,#d4b079 100%);color:#0b0c10;}
+  .botao{position:relative;overflow:hidden;transition:transform .15s, box-shadow .25s, filter .2s;}
+  .botao:hover{filter:brightness(1.05);box-shadow:0 10px 30px -10px rgba(212,176,121,.65);}
+  .botao:active{transform:translateY(1px);}
+  .botao::after{
+    content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);
+    transform:skewX(-20deg);animation:sheen 4.2s ease-in-out infinite;
+  }
+  @keyframes sheen{0%,55%{left:-60%;}85%,100%{left:130%;}}
+
+  /* ── Entrada escalonada ──────────────────────────── */
+  .entra{animation:entra .8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s);}
+  @keyframes entra{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+
+  :focus-visible{outline:2px solid #d4b079;outline-offset:2px;}
+  .campo:focus-visible{outline:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    .kenburns,.botao::after,.entra{animation:none;}
+    .glass{transition:none;}
+  }
+</style>
+</head>
+<body class="font-sans text-zinc-100 min-h-screen overflow-x-hidden antialiased">
+
+<!-- ══ FUNDO ══════════════════════════════════════════ -->
+<div class="fixed inset-0 overflow-hidden" aria-hidden="true">
+  <div id="fundo" class="kenburns absolute inset-0 bg-cover bg-center">
+    <!-- Cena desenhada. Se existir um arquivo "fundo.jpg" ao lado deste HTML, a foto entra no lugar. -->
+    <svg id="cena" class="w-full h-full" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="ardosia" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="5" seed="14" result="ruido"/>
+          <feDiffuseLighting in="ruido" surfaceScale="7" diffuseConstant="1" lighting-color="#3a3f49">
+            <feDistantLight azimuth="225" elevation="34"/>
+          </feDiffuseLighting>
+        </filter>
+        <linearGradient id="corpo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2a2c31"/><stop offset=".45" stop-color="#141519"/><stop offset="1" stop-color="#0a0b0d"/>
+        </linearGradient>
+        <linearGradient id="titanio" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8b8a86"/><stop offset=".35" stop-color="#4a4a49"/><stop offset=".7" stop-color="#2b2c2e"/><stop offset="1" stop-color="#5d5b57"/>
+        </linearGradient>
+        <linearGradient id="recorte" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#cfd4dd" stop-opacity=".75"/><stop offset=".3" stop-color="#cfd4dd" stop-opacity=".08"/>
+          <stop offset=".75" stop-color="#d4b079" stop-opacity=".05"/><stop offset="1" stop-color="#d4b079" stop-opacity=".55"/>
+        </linearGradient>
+        <radialGradient id="lente" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#4a5670"/><stop offset=".25" stop-color="#171c28"/><stop offset="1" stop-color="#030406"/>
+        </radialGradient>
+        <radialGradient id="luz" cx=".22" cy=".12" r=".75">
+          <stop offset="0" stop-color="#9aa6bd" stop-opacity=".22"/><stop offset="1" stop-color="#9aa6bd" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="sombra" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="26" dy="34" stdDeviation="24" flood-color="#000" flood-opacity=".85"/>
+        </filter>
+
+        <!-- Anel MagSafe, módulo de câmera e capas (300 x 620) -->
+        <g id="magsafe" fill="none" stroke="#000" stroke-linecap="round">
+          <circle r="86" stroke-width="17" opacity=".55"/>
+          <circle r="95" stroke="#fff" stroke-width="1.2" opacity=".16"/>
+          <circle r="77" stroke="#fff" stroke-width="1.2" opacity=".10"/>
+          <path d="M0 112v48" stroke-width="17" opacity=".55"/>
+        </g>
+        <g id="camera">
+          <rect width="156" height="156" rx="40" fill="#101115" stroke="url(#recorte)" stroke-width="2"/>
+          <g fill="url(#lente)" stroke="#5b5c60" stroke-width="5">
+            <circle cx="46" cy="46" r="29"/><circle cx="46" cy="110" r="29"/><circle cx="110" cy="78" r="29"/>
+          </g>
+          <circle cx="116" cy="30" r="9" fill="#77736a"/>
+        </g>
+        <g id="capaPreta">
+          <rect width="300" height="620" rx="54" fill="url(#corpo)" stroke="url(#recorte)" stroke-width="3"/>
+          <use href="#camera" x="22" y="22"/>
+          <use href="#magsafe" x="150" y="345"/>
+        </g>
+        <g id="capaTitanio">
+          <rect width="300" height="620" rx="54" fill="url(#titanio)" stroke="url(#recorte)" stroke-width="3"/>
+          <g stroke="#fff" stroke-width=".7" opacity=".07">
+            <path d="M14 200h272M14 232h272M14 268h272M14 431h272M14 466h272M14 503h272M14 540h272"/>
+          </g>
+          <use href="#camera" x="22" y="22"/>
+          <use href="#magsafe" x="150" y="345"/>
+        </g>
+      </defs>
+
+      <rect width="1600" height="1000" fill="#1a1d23"/>
+      <rect width="1600" height="1000" filter="url(#ardosia)" opacity=".75"/>
+      <rect width="1600" height="1000" fill="url(#luz)"/>
+
+      <g filter="url(#sombra)">
+        <g transform="translate(160 330) rotate(33 150 310)"><use href="#capaTitanio"/></g>
+        <g transform="translate(360 -200) rotate(-58 150 310)"><use href="#capaPreta"/></g>
+        <g transform="translate(1180 70) rotate(-27 150 310)"><use href="#capaPreta"/></g>
+        <g transform="translate(940 590) rotate(52 150 310)"><use href="#capaTitanio"/></g>
+
+        <!-- Carregador MagSafe e cabo -->
+        <path d="M840 170C980 80 900 -20 1120 -40" fill="none" stroke="#17181c" stroke-width="20" stroke-linecap="round"/>
+        <circle cx="780" cy="200" r="108" fill="url(#titanio)" stroke="url(#recorte)" stroke-width="3"/>
+        <circle cx="780" cy="200" r="90" fill="url(#corpo)"/>
+        <circle cx="780" cy="200" r="52" fill="none" stroke="#000" stroke-width="10" opacity=".5"/>
+
+        <!-- Anel de titânio -->
+        <circle cx="520" cy="880" r="78" fill="none" stroke="url(#titanio)" stroke-width="26"/>
+      </g>
+    </svg>
+  </div>
+  <div class="vinheta absolute inset-0"></div>
+  <canvas id="particulas" class="absolute inset-0 w-full h-full"></canvas>
+</div>
+
+<div class="fixed top-3 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full border border-gold/40 bg-ink/80 px-3 py-1.5 text-xs text-champ">Tela de teste · não digite sua senha real</div>
+
+<!-- ══ CONTEÚDO ══════════════════════════════════════ -->
+<main class="relative z-10 min-h-screen grid place-items-center px-4 py-10 lg:grid-cols-[1fr_auto] lg:gap-16 lg:px-[8vw]">
+
+  <!-- Texto editorial (só no desktop) -->
+  <section class="hidden lg:block justify-self-start max-w-md entra" style="--d:.1s">
+    <p class="text-xs font-medium text-gold mb-4">Capas e acessórios MagSafe</p>
+    <h2 class="font-display font-medium text-4xl xl:text-5xl leading-[1.1] text-zinc-100" style="text-wrap:balance">Proteção com acabamento de precisão.</h2>
+    <p class="mt-5 text-sm leading-relaxed text-zinc-400 max-w-sm">Preto fosco, titânio escovado e o cuidado de quem produz peça por peça.</p>
+  </section>
+
+  <!-- Card -->
+  <div class="w-full max-w-[340px] sm:max-w-[360px] entra" data-entrada style="--d:.15s">
+    <div id="card" class="glass p-7">
+
+      <header class="flex items-center gap-3 mb-7">
+        <div class="ouro grid place-items-center w-9 h-9 rounded-[10px] font-display font-bold text-[13px]" aria-hidden="true">VX</div>
+        <h1 class="font-display font-bold text-[19px] tracking-tight text-white">Quotes VX CASE</h1>
+      </header>
+
+      <form id="form" novalidate class="space-y-4">
+        <div class="entra" data-entrada style="--d:.28s">
+          <label for="usuario" class="block text-xs font-semibold text-zinc-300 mb-2">Usuário ou e-mail</label>
+          <div class="relative">
+            <input id="usuario" name="username" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" class="campo pl-10 pr-3">
+            <svg class="icone pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          </div>
+        </div>
+
+        <div class="entra" data-entrada style="--d:.36s">
+          <div class="flex items-baseline justify-between mb-2">
+            <label for="senha" class="text-xs font-semibold text-zinc-300">Senha</label>
+            <button type="button" id="esqueci" class="text-xs text-gold hover:text-champ rounded">Esqueci a senha</button>
+          </div>
+          <div class="relative">
+            <input id="senha" name="password" type="password" autocomplete="new-password" class="campo pl-10 pr-11">
+            <svg class="icone pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <button type="button" id="olho" aria-label="Mostrar senha" aria-pressed="false" class="absolute right-1.5 top-1/2 -translate-y-1/2 grid place-items-center w-8 h-8 rounded-lg text-zinc-500 hover:text-gold">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="risco" d="M4 4l16 16" class="hidden"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none entra" data-entrada style="--d:.44s">
+          <input id="manter" type="checkbox" checked class="w-3.5 h-3.5 accent-[#d4b079] cursor-pointer">
+          Manter conectado
+        </label>
+
+        <div class="entra" data-entrada style="--d:.52s">
+          <button id="entrar" type="submit" class="botao ouro w-full h-11 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+            <svg id="spinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <span id="rotulo">Entrar</span>
+          </button>
+        </div>
+
+        <p id="aviso" role="status" aria-live="polite" class="empty:hidden text-xs text-center text-zinc-400"></p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Foto opcional no lugar da cena desenhada */
+  const foto = new Image();
+  foto.onload = () => { $('fundo').style.backgroundImage = 'url("fundo.jpg")'; $('cena').remove(); };
+  foto.src = 'fundo.jpg';
+
+  /* Depois da entrada, tira a animação para o desfoque do vidro funcionar normalmente */
+  document.querySelectorAll('[data-entrada]').forEach(el =>
+    el.addEventListener('animationend', e => { if (e.target === el) el.classList.remove('entra'); }));
+
+  /* ── Partículas ─────────────────────────────── */
+  const tela = $('particulas'), ctx = tela.getContext('2d');
+  let w = 0, h = 0, pontos = [];
+  const novo = (emQualquerAltura) => ({
+    x: Math.random() * w,
+    y: emQualquerAltura ? Math.random() * h : h + 8,
+    r: .6 + Math.random() * 1.7,
+    v: .08 + Math.random() * .28,
+    fase: Math.random() * Math.PI * 2,
+    cor: Math.random() < .65 ? '212,176,121' : '255,255,255',
+    a: .15 + Math.random() * .45
+  });
+  function medir() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    tela.width = w * dpr; tela.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pontos = Array.from({ length: Math.min(70, Math.round(w * h / 18000)) }, () => novo(true));
+    if (calmo) desenhar(0);
+  }
+  function desenhar(t) {
+    ctx.clearRect(0, 0, w, h);
+    pontos.forEach((p, i) => {
+      if (!calmo) { p.y -= p.v; p.x += Math.sin(t / 2400 + p.fase) * .12; if (p.y < -8) pontos[i] = novo(false); }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.cor},${p.a})`;
+      ctx.fill();
+    });
+    if (!calmo) requestAnimationFrame(desenhar);
+  }
+  addEventListener('resize', medir);
+  medir();
+  if (!calmo) requestAnimationFrame(desenhar);
+
+  /* ── Parallax 3D no card (só com mouse) ─────── */
+  const card = $('card');
+  if (!calmo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const lim = v => Math.max(-1, Math.min(1, v));
+      const dx = lim((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2));
+      const dy = lim((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2));
+      card.style.transform = `perspective(1100px) rotateX(${(-dy * 6).toFixed(2)}deg) rotateY(${(dx * 8).toFixed(2)}deg)`;
+    });
+    document.documentElement.addEventListener('pointerleave', () => card.style.transform = '');
+  }
+
+  /* ── Formulário ─────────────────────────────── */
+  const usuario = $('usuario'), senha = $('senha'), aviso = $('aviso'), botao = $('entrar');
+  const dizer = (texto, erro) => { aviso.textContent = texto; aviso.className = 'empty:hidden text-xs text-center ' + (erro ? 'text-red-400' : 'text-zinc-400'); };
+
+  $('olho').addEventListener('click', () => {
+    const mostrar = senha.type === 'password';
+    senha.type = mostrar ? 'text' : 'password';
+    $('olho').setAttribute('aria-pressed', mostrar);
+    $('olho').setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+    $('risco').classList.toggle('hidden', !mostrar);
+  });
+
+  $('esqueci').addEventListener('click', () => dizer('Peça a redefinição de senha ao administrador.'));
+
+  [usuario, senha].forEach(c => c.addEventListener('input', () => { c.removeAttribute('aria-invalid'); dizer(''); }));
+
+  /* Troque pelo login real do sistema (deve retornar uma Promise). */
+  const autenticar = () => new Promise(ok => setTimeout(ok, 1600));
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const falta = !usuario.value.trim() ? usuario : !senha.value ? senha : null;
+    if (falta) {
+      falta.setAttribute('aria-invalid', 'true'); falta.focus();
+      dizer(falta === usuario ? 'Informe o usuário ou e-mail.' : 'Informe a senha.', true);
+      return;
+    }
+    botao.disabled = true; $('spinner').classList.remove('hidden'); $('rotulo').textContent = 'Entrando…'; dizer('');
+    try {
+      await autenticar(usuario.value.trim(), senha.value, $('manter').checked);
+      dizer('Tela de demonstração: o login ainda não está ligado ao sistema.');
+    } catch (err) {
+      dizer('Não foi possível entrar. Confira os dados.', true);
+    } finally {
+      botao.disabled = false; $('spinner').classList.add('hidden'); $('rotulo').textContent = 'Entrar';
+    }
+  });
+})();
+</script>
+</body>
+</html>
